@@ -40,6 +40,19 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Next.js static export build output (committed by mistake, now cleaned up)
+/_next/
+/out/
+/index.html
+/404.html
+/_not-found/
+/_not-found.html
+/_not-found.txt
+/__next*.txt
+/index.txt
+/.nojekyll
+/favicon.ico
+
 # backend
 backend/venv/
 backend/security.db
