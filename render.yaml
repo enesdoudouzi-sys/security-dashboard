@@ -12,7 +12,7 @@ services:
     envVars:
       # Nur diese Ziele dürfen gescannt werden (Komma-getrennt).
       - key: ALLOWED_TARGETS
-        value: "scanme.nmap.org,127.0.0.1,localhost,::1"
+        value: "scanme.nmap.org"
       # Eigenes Übungsnetz (10./172.16./192.168.) erlauben: auf "1" setzen.
       - key: ALLOW_PRIVATE_RANGES
         value: "0"
