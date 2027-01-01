@@ -85,7 +85,12 @@ def vulnscan(
 ):
     if SCAN_API_KEY and x_api_key != SCAN_API_KEY:
         raise HTTPException(401, "Ungültiger oder fehlender API-Schlüssel.")
-    client_ip = (request.headers.get("x-forwarded-for", "") or (request.client.host if request.client else "")).split(",")[0].strip()
+    forwarded_for = request.headers.get("x-forwarded-for", "").strip()
+    client_ip = (
+        forwarded_for.split(",")[-1].strip()
+        if forwarded_for
+        else (request.client.host if request.client else "")
+    )
     if not check_rate(client_ip or "unknown"):
         raise HTTPException(429, "Zu viele Scans. Bitte später erneut versuchen.")
     try:
